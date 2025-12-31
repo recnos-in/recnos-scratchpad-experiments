@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips - Recnos TravelGroup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FAFBFC;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .logo-accent {
+            color: #FF9933;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002147 0%, #003d7a 100%);
+            color: white;
+            padding: 60px 24px 40px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: -20px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            border-radius: 16px;
+            padding: 8px;
+            display: inline-flex;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            margin-bottom: 32px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            color: #666;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Trip Cards */
+        .trips-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            display: grid;
+            grid-template-columns: 300px 1fr auto;
+            position: relative;
+        }
+
+        .trip-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .trip-image-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .trip-status-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-upcoming {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+        }
+
+        .status-completed {
+            background: rgba(158, 158, 158, 0.9);
+            color: white;
+        }
+
+        .status-cancelled {
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+        }
+
+        .trip-details {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-header {
+            margin-bottom: 16px;
+        }
+
+        .booking-id {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .trip-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .trip-location {
+            color: #666;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trip-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 20px 0;
+            border-top: 1px solid #F0F0F0;
+            border-bottom: 1px solid #F0F0F0;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-size: 15px;
+            color: #002147;
+            font-weight: 600;
+        }
+
+        .trip-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 136, 229, 0.4);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #E0E0E0;
+            background: white;
+            color: #002147;
+        }
+
+        .btn-outline:hover {
+            border-color: #1E88E5;
+            color: #1E88E5;
+        }
+
+        .btn-danger {
+            border: 1.5px solid #FF6B35;
+            background: white;
+            color: #FF6B35;
+        }
+
+        .btn-danger:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .trip-price-section {
+            padding: 24px;
+            background: #F8F9FA;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            min-width: 200px;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .payment-status {
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .payment-paid {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .payment-pending {
+            background: #FFF3E0;
+            color: #FF9933;
+        }
+
+        .payment-refunded {
+            background: #E3F2FD;
+            color: #1E88E5;
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: linear-gradient(135deg, #FF9933, #FF6B35);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .countdown-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .countdown-value {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+            background: white;
+            border-radius: 16px;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        /* Itinerary Modal Preview */
+        .quick-info {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .info-tag {
+            padding: 6px 12px;
+            background: #E3F2FD;
+            color: #1E88E5;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .trip-card {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-image-section {
+                height: 200px;
+            }
+
+            .trip-price-section {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .trip-meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <span class="logo-accent">✈</span> Recnos TravelGroup
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>My Trips</h1>
+            <p>Manage your bookings, view itineraries, and track your adventures</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active">Upcoming (2)</button>
+            <button class="tab">Completed (5)</button>
+            <button class="tab">Cancelled (1)</button>
+            <button class="tab">Saved Trips (8)</button>
+        </div>
+
+        <!-- Trips Grid -->
+        <div class="trips-grid">
+            <!-- Trip Card 1 - Upcoming -->
+            <div class="trip-card">
+                <div class="trip-image-section">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Trip" class="trip-image">
+                    <div class="trip-status-badge status-upcoming">✓ Confirmed</div>
+                </div>
+
+                <div class="trip-details">
+                    <div class="trip-header">
+                        <div class="booking-id">Booking #BK-2024-1523</div>
+                        <h3 class="trip-title">Himalayan Adventure Trek</h3>
+                        <p class="trip-location">📍 Manali, Himachal Pradesh</p>
+                    </div>
+
+                    <div class="trip-meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Trip Dates</span>
+                            <span class="meta-value">Dec 15 - Dec 19, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Travelers</span>
+                            <span class="meta-value">1 person</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Organizer</span>
+                            <span class="meta-value">Mountain Adventures India</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Pickup Location</span>
+                            <span class="meta-value">Manali Bus Stand, 9:00 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-info">
+                        <span class="info-tag">🏕️ Accommodation Included</span>
+                        <span class="info-tag">🍽️ All Meals</span>
+                        <span class="info-tag">🚐 Transport Included</span>
+                        <span class="info-tag">✓ Travel Insurance</span>
+                    </div>
+
+                    <div class="countdown">
+                        <div class="countdown-label">Trip starts in</div>
+                        <div class="countdown-value">16 days 8 hours</div>
+                    </div>
+
+                    <div class="trip-actions" style="margin-top: 20px;">
+                        <button class="btn btn-primary">📋 View Itinerary</button>
+                        <button class="btn btn-outline">💬 Join WhatsApp Group</button>
+                        <button class="btn btn-outline">📧 Contact Organizer</button>
+                        <button class="btn btn-danger">Cancel Booking</button>
+                    </div>
+                </div>
+
+                <div class="trip-price-section">
+                    <div style="text-align: center;">
+                        <div class="price-label">Total Paid</div>
+                        <div class="price-value">₹12,499</div>
+                        <div class="payment-status payment-paid">✓ Paid</div>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;">📄 Download Invoice</button>
+                </div>
+            </div>
+
+            <!-- Trip Card 2 - Upcoming -->
+            <div class="trip-card">
+                <div class="trip-image-section">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop" alt="Trip" class="trip-image">
+                    <div class="trip-status-badge status-upcoming">⏳ Pending</div>
+                </div>
+
+                <div class="trip-details">
+                    <div class="trip-header">
+                        <div class="booking-id">Booking #BK-2024-1567</div>
+                        <h3 class="trip-title">Goa Beach Paradise</h3>
+                        <p class="trip-location">📍 North Goa, Goa</p>
+                    </div>
+
+                    <div class="trip-meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Trip Dates</span>
+                            <span class="meta-value">Dec 22 - Dec 24, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Travelers</span>
+                            <span class="meta-value">2 people</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Organizer</span>
+                            <span class="meta-value">Coastal Adventures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Pickup Location</span>
+                            <span class="meta-value">Goa Airport, 2:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-info">
+                        <span class="info-tag">🏖️ Beach Resort</span>
+                        <span class="info-tag">🍽️ Breakfast Included</span>
+                        <span class="info-tag">🛥️ Water Sports</span>
+                    </div>
+
+                    <div style="background: #FFF3E0; padding: 12px; border-radius: 8px; margin-top: 16px; border: 2px solid #FF9933;">
+                        <div style="font-weight: 700; color: #FF6B35; margin-bottom: 4px;">⚠️ Payment Pending</div>
+                        <div style="font-size: 13px; color: #666;">Complete payment within 24 hours to confirm your booking</div>
+                    </div>
+
+                    <div class="trip-actions" style="margin-top: 20px;">
+                        <button class="btn btn-primary">💳 Complete Payment</button>
+                        <button class="btn btn-outline">📋 View Details</button>
+                        <button class="btn btn-danger">Cancel Booking</button>
+                    </div>
+                </div>
+
+                <div class="trip-price-section">
+                    <div style="text-align: center;">
+                        <div class="price-label">Total Amount</div>
+                        <div class="price-value">₹16,998</div>
+                        <div class="payment-status payment-pending">⏳ Pending</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Pay Now</button>
+                </div>
+            </div>
+
+            <!-- Trip Card 3 - Completed -->
+            <div class="trip-card" style="opacity: 0.8;">
+                <div class="trip-image-section">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop" alt="Trip" class="trip-image">
+                    <div class="trip-status-badge status-completed">✓ Completed</div>
+                </div>
+
+                <div class="trip-details">
+                    <div class="trip-header">
+                        <div class="booking-id">Booking #BK-2024-1401</div>
+                        <h3 class="trip-title">Rajasthan Heritage Tour</h3>
+                        <p class="trip-location">📍 Jaipur, Rajasthan</p>
+                    </div>
+
+                    <div class="trip-meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Trip Dates</span>
+                            <span class="meta-value">Nov 10 - Nov 13, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Travelers</span>
+                            <span class="meta-value">1 person</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Organizer</span>
+                            <span class="meta-value">Heritage Travels</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Completed On</span>
+                            <span class="meta-value">Nov 13, 2024</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #E8F5E9; padding: 12px; border-radius: 8px; margin-top: 16px;">
+                        <div style="font-weight: 700; color: #4CAF50; margin-bottom: 4px;">✨ How was your trip?</div>
+                        <div style="font-size: 13px; color: #666;">Share your experience and help other travelers</div>
+                    </div>
+
+                    <div class="trip-actions" style="margin-top: 20px;">
+                        <button class="btn btn-primary">⭐ Write Review</button>
+                        <button class="btn btn-outline">📸 View Photos</button>
+                        <button class="btn btn-outline">🔁 Book Similar Trip</button>
+                    </div>
+                </div>
+
+                <div class="trip-price-section">
+                    <div style="text-align: center;">
+                        <div class="price-label">Total Paid</div>
+                        <div class="price-value">₹15,999</div>
+                        <div class="payment-status payment-paid">✓ Paid</div>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;">📄 View Invoice</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State (hidden when trips exist) -->
+        <!--
+        <div class="empty-state">
+            <div class="empty-icon">🗺️</div>
+            <h3>No upcoming trips yet</h3>
+            <p>Start exploring and book your next adventure!</p>
+            <a href="#" class="btn btn-primary">Discover Trips</a>
+        </div>
+        -->
+    </main>
+</body>
+</html>

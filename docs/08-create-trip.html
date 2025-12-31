@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Trip - Recnos TravelGroup Organizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8F9FA;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1.5px solid #E0E0E0;
+            color: #002147;
+        }
+
+        .btn-outline:hover {
+            border-color: #002147;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 136, 229, 0.4);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 24px 32px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .progress-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E0E0E0;
+            z-index: 0;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #1E88E5, #1976D2);
+            z-index: 1;
+            transition: width 0.3s;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            border-color: #1E88E5;
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: #1E88E5;
+        }
+
+        .step.completed .step-label {
+            color: #4CAF50;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 32px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #002147;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #FF6B35;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #1E88E5;
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        /* Photo Upload */
+        .photo-upload-area {
+            border: 2px dashed #E0E0E0;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #FAFBFC;
+        }
+
+        .photo-upload-area:hover {
+            border-color: #1E88E5;
+            background: #F8F9FA;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            font-weight: 600;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .upload-hint {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .photo-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #E0E0E0;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: linear-gradient(135deg, #FF9933, #FF6B35);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Itinerary */
+        .itinerary-day {
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .day-number {
+            font-size: 18px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .activity-list {
+            margin-top: 16px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #F8F9FA;
+            border-radius: 8px;
+        }
+
+        .activity-time {
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .activity-desc {
+            flex: 1;
+        }
+
+        .add-day-btn {
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed #E0E0E0;
+            background: white;
+            color: #002147;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .add-day-btn:hover {
+            border-color: #1E88E5;
+            color: #1E88E5;
+            background: #F8F9FA;
+        }
+
+        /* Inclusions */
+        .inclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .inclusion-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1.5px solid #E0E0E0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .inclusion-item.selected {
+            border-color: #1E88E5;
+            background: #E3F2FD;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #E0E0E0;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .inclusion-item.selected .checkbox {
+            background: #1E88E5;
+            border-color: #1E88E5;
+            position: relative;
+        }
+
+        .inclusion-item.selected .checkbox::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Map */
+        .map-preview {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #E3F2FD, #F8F9FA);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        /* Preview Card */
+        .preview-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .preview-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 20px;
+        }
+
+        .preview-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .preview-value {
+            font-size: 15px;
+            color: #002147;
+            font-weight: 600;
+        }
+
+        .preview-status {
+            padding: 8px 16px;
+            background: #FFF3E0;
+            color: #FF9933;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* Navigation */
+        .form-navigation {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 2px solid #F0F0F0;
+        }
+
+        .btn-back {
+            padding: 14px 32px;
+            background: white;
+            border: 2px solid #E0E0E0;
+            color: #002147;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-next {
+            flex: 1;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 136, 229, 0.4);
+        }
+
+        .info-box {
+            margin-top: 24px;
+            padding: 16px;
+            background: #E3F2FD;
+            border-radius: 8px;
+            border-left: 4px solid #1E88E5;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .info-list {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.8;
+            margin-left: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-card {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row,
+            .form-row-3,
+            .inclusions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">✈ Recnos TravelGroup <span style="color: #999; font-size: 14px; font-weight: 600;">Organizer</span></div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="saveDraft()">Save as Draft</button>
+                <button class="btn btn-outline" onclick="alert('Preview functionality')">Preview</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-wrapper">
+            <div class="progress-steps" id="progressSteps">
+                <div class="progress-line" id="progressLine"></div>
+                <div class="step active" data-step="1" onclick="goToStep(1)">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Basic Info</span>
+                </div>
+                <div class="step" data-step="2" onclick="goToStep(2)">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Photos</span>
+                </div>
+                <div class="step" data-step="3" onclick="goToStep(3)">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Pricing</span>
+                </div>
+                <div class="step" data-step="4" onclick="goToStep(4)">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Itinerary</span>
+                </div>
+                <div class="step" data-step="5" onclick="goToStep(5)">
+                    <div class="step-circle">5</div>
+                    <span class="step-label">Inclusions</span>
+                </div>
+                <div class="step" data-step="6" onclick="goToStep(6)">
+                    <div class="step-circle">6</div>
+                    <span class="step-label">Route</span>
+                </div>
+                <div class="step" data-step="7" onclick="goToStep(7)">
+                    <div class="step-circle">7</div>
+                    <span class="step-label">Review</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <!-- STEP 1: BASIC INFORMATION -->
+            <div class="step-content active" id="step1">
+                <div class="section-header">
+                    <h1 class="section-title">Basic Trip Information</h1>
+                    <p class="section-subtitle">Tell travelers about your amazing trip</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Trip Name <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="tripName" placeholder="e.g., Himalayan Adventure Trek">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Destination <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="destination" placeholder="City, State">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Trip Type <span class="required">*</span></label>
+                        <select class="form-select" id="tripType">
+                            <option>Adventure</option>
+                            <option>Beach</option>
+                            <option>Cultural</option>
+                            <option>Mountain</option>
+                            <option>Wildlife</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Short Description <span class="required">*</span></label>
+                    <input type="text" class="form-input" placeholder="Brief tagline (max 100 characters)">
+                    <div class="form-hint">This will appear on trip cards</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Detailed Description <span class="required">*</span></label>
+                    <textarea class="form-textarea" placeholder="Describe the trip experience, highlights, what makes it special..."></textarea>
+                    <div class="form-hint">Be detailed and engaging. Minimum 200 characters.</div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label class="form-label">Difficulty Level <span class="required">*</span></label>
+                        <select class="form-select">
+                            <option>Easy</option>
+                            <option selected>Moderate</option>
+                            <option>Hard</option>
+                            <option>Extreme</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Min Participants <span class="required">*</span></label>
+                        <input type="number" class="form-input" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Max Participants <span class="required">*</span></label>
+                        <input type="number" class="form-input" value="15">
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-next" onclick="nextStep()">Continue to Photos →</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: PHOTOS -->
+            <div class="step-content" id="step2">
+                <div class="section-header">
+                    <h1 class="section-title">Upload Trip Photos</h1>
+                    <p class="section-subtitle">Add high-quality photos to showcase your trip. First photo will be the cover image.</p>
+                </div>
+
+                <div class="photo-upload-area">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-hint">PNG, JPG or JPEG (max 5MB each, up to 15 photos)</div>
+                </div>
+
+                <div class="photo-grid">
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop" alt="Photo 1">
+                        <div class="photo-badge">Cover</div>
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=300&h=300&fit=crop" alt="Photo 2">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300&h=300&fit=crop" alt="Photo 3">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=300&h=300&fit=crop" alt="Photo 4">
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">📷 Photography Tips</div>
+                    <ul class="info-list">
+                        <li>Use high-resolution images (minimum 1920x1080px)</li>
+                        <li>Show destination highlights, accommodation, and activities</li>
+                        <li>Include photos of actual locations, not stock images</li>
+                    </ul>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="nextStep()">Continue to Pricing →</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: PRICING & DATES -->
+            <div class="step-content" id="step3">
+                <div class="section-header">
+                    <h1 class="section-title">Pricing & Schedule</h1>
+                    <p class="section-subtitle">Set your trip dates and pricing</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Start Date <span class="required">*</span></label>
+                        <input type="date" class="form-input" id="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date <span class="required">*</span></label>
+                        <input type="date" class="form-input" id="endDate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Booking Deadline <span class="required">*</span></label>
+                    <input type="date" class="form-input">
+                    <div class="form-hint">Last date to accept bookings</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price with Transport <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="priceWithTransport" placeholder="₹12,999">
+                        <div class="form-hint">Includes pickup, drop, and travel</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price without Transport</label>
+                        <input type="number" class="form-input" placeholder="₹9,999">
+                        <div class="form-hint">Optional: For self-arranged transport</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Advance Payment Percentage <span class="required">*</span></label>
+                    <select class="form-select">
+                        <option>25% (Recommended)</option>
+                        <option>50%</option>
+                        <option>100% (Full payment)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cancellation Policy <span class="required">*</span></label>
+                    <select class="form-select">
+                        <option selected>Standard (Full refund >30 days, 50% >15 days)</option>
+                        <option>Flexible (Full refund >7 days)</option>
+                        <option>Strict (No refund <30 days)</option>
+                        <option>Custom</option>
+                    </select>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="nextStep()">Continue to Itinerary →</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: ITINERARY -->
+            <div class="step-content" id="step4">
+                <div class="section-header">
+                    <h1 class="section-title">Create Trip Itinerary</h1>
+                    <p class="section-subtitle">Add day-by-day schedule with activities and timings</p>
+                </div>
+
+                <div class="itinerary-day">
+                    <div class="day-header">
+                        <div class="day-number">Day 1 - Arrival & Orientation</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Day Title</label>
+                        <input type="text" class="form-input" value="Arrival & Orientation">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Day Description</label>
+                        <textarea class="form-textarea" rows="3">Meet at Manali bus stand, transfer to base camp</textarea>
+                    </div>
+
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <input type="time" class="form-input activity-time" value="09:00">
+                            <input type="text" class="form-input activity-desc" value="Group meetup at Manali bus stand">
+                        </div>
+                        <div class="activity-item">
+                            <input type="time" class="form-input activity-time" value="10:00">
+                            <input type="text" class="form-input activity-desc" value="Transfer to base camp">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-day-btn">+ Add Another Day</button>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="nextStep()">Continue to Inclusions →</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: INCLUSIONS -->
+            <div class="step-content" id="step5">
+                <div class="section-header">
+                    <h1 class="section-title">Services & Inclusions</h1>
+                    <p class="section-subtitle">Select what's included in your trip package</p>
+                </div>
+
+                <div class="inclusions-grid">
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🏕️ Accommodation</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🍽️ All Meals</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🚐 Transportation</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>👨‍🏫 Professional Guide</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🎫 Entry Tickets</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🏥 First Aid Kit</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>📋 Permits</div>
+                    </div>
+                    <div class="inclusion-item selected" onclick="toggleInclusion(this)">
+                        <div class="checkbox"></div>
+                        <div>🛡️ Travel Insurance</div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 32px;">
+                    <label class="form-label">Accommodation Details</label>
+                    <textarea class="form-textarea" placeholder="Describe accommodation type, amenities, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Meals Details</label>
+                    <textarea class="form-textarea" placeholder="Describe meal plan, cuisine type, dietary options..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="nextStep()">Continue to Route →</button>
+                </div>
+            </div>
+
+            <!-- STEP 6: ROUTE & PICKUP -->
+            <div class="step-content" id="step6">
+                <div class="section-header">
+                    <h1 class="section-title">Route & Pickup Locations</h1>
+                    <p class="section-subtitle">Add starting point and pickup locations</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Starting Point <span class="required">*</span></label>
+                    <input type="text" class="form-input" placeholder="Address">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pickup Location 1</label>
+                    <div class="form-row">
+                        <input type="text" class="form-input" placeholder="Location name/address">
+                        <input type="time" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pickup Location 2</label>
+                    <div class="form-row">
+                        <input type="text" class="form-input" placeholder="Location name/address">
+                        <input type="time" class="form-input">
+                    </div>
+                </div>
+
+                <button class="add-day-btn">+ Add Pickup Point</button>
+
+                <div class="map-preview">
+                    🗺️ Route map preview will appear here
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="nextStep()">Continue to Review →</button>
+                </div>
+            </div>
+
+            <!-- STEP 7: REVIEW & SUBMIT -->
+            <div class="step-content" id="step7">
+                <div class="section-header">
+                    <h1 class="section-title">Review & Submit</h1>
+                    <p class="section-subtitle">Review all details before submitting for moderation</p>
+                </div>
+
+                <div style="background: #E8F5E9; padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 2px solid #4CAF50;">
+                    <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">✓</div>
+                    <div style="font-weight: 700; color: #002147; text-align: center; font-size: 20px; margin-bottom: 8px;">Trip Ready for Review!</div>
+                    <div style="color: #555; text-align: center;">Your trip will be reviewed by our team within 24-48 hours</div>
+                </div>
+
+                <div class="info-box" style="background: #FFF3E0; border-left-color: #FF9933;">
+                    <div class="info-title">⚡ What happens next?</div>
+                    <ul class="info-list">
+                        <li>Our team will review your trip details for quality and accuracy</li>
+                        <li>You'll receive an email notification once approved</li>
+                        <li>After approval, your trip will be live and bookable</li>
+                        <li>You can edit details anytime from your dashboard</li>
+                    </ul>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn-back" onclick="previousStep()">← Back</button>
+                    <button class="btn-next" onclick="submitTrip()">🚀 Submit for Approval</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Card -->
+        <div>
+            <div class="preview-card">
+                <h3 class="preview-title">Trip Preview</h3>
+
+                <div class="preview-item">
+                    <div class="preview-label">Trip Name</div>
+                    <div class="preview-value" id="previewName">Not set</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-label">Destination</div>
+                    <div class="preview-value" id="previewDestination">Not set</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-label">Trip Type</div>
+                    <div class="preview-value" id="previewType">Not set</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-label">Dates</div>
+                    <div class="preview-value" id="previewDates">Not set</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-label">Price</div>
+                    <div class="preview-value" id="previewPrice">Not set</div>
+                </div>
+
+                <div class="preview-status" id="previewStatus">
+                    ⏳ Draft • <span id="progressPercent">14%</span> Complete
+                </div>
+
+                <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #E3F2FD, #F8F9FA); border-radius: 12px;">
+                    <div style="font-weight: 700; color: #002147; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        <span>💡</span>
+                        <span>Pro Tips</span>
+                    </div>
+                    <div style="font-size: 13px; color: #555; line-height: 1.6;">
+                        <div style="margin-bottom: 8px;">• Complete all steps for better visibility</div>
+                        <div style="margin-bottom: 8px;">• Add detailed descriptions</div>
+                        <div>• Upload high-quality photos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 7;
+
+        // Update progress on form input
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update preview when inputs change
+            document.getElementById('tripName')?.addEventListener('input', function() {
+                document.getElementById('previewName').textContent = this.value || 'Not set';
+            });
+
+            document.getElementById('destination')?.addEventListener('input', function() {
+                document.getElementById('previewDestination').textContent = this.value || 'Not set';
+            });
+
+            document.getElementById('tripType')?.addEventListener('change', function() {
+                document.getElementById('previewType').textContent = this.value || 'Not set';
+            });
+
+            document.getElementById('startDate')?.addEventListener('change', updateDates);
+            document.getElementById('endDate')?.addEventListener('change', updateDates);
+
+            document.getElementById('priceWithTransport')?.addEventListener('input', function() {
+                document.getElementById('previewPrice').textContent = this.value ? '₹' + this.value : 'Not set';
+            });
+        });
+
+        function updateDates() {
+            const start = document.getElementById('startDate')?.value;
+            const end = document.getElementById('endDate')?.value;
+            if (start && end) {
+                document.getElementById('previewDates').textContent = `${start} to ${end}`;
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStepDisplay();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+
+        function goToStep(step) {
+            if (step >= 1 && step <= totalSteps) {
+                currentStep = step;
+                updateStepDisplay();
+            }
+        }
+
+        function updateStepDisplay() {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Show current step
+            document.getElementById('step' + currentStep).classList.add('active');
+
+            // Update progress indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepNum = index + 1;
+                if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                    step.querySelector('.step-circle').textContent = '✓';
+                } else if (stepNum === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                    step.querySelector('.step-circle').textContent = stepNum;
+                } else {
+                    step.classList.remove('active', 'completed');
+                    step.querySelector('.step-circle').textContent = stepNum;
+                }
+            });
+
+            // Update progress line
+            const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressLine').style.width = progressPercent + '%';
+
+            // Update completion percentage
+            const completionPercent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progressPercent').textContent = completionPercent + '%';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleInclusion(element) {
+            element.classList.toggle('selected');
+        }
+
+        function saveDraft() {
+            alert('Trip saved as draft! You can continue editing later.');
+        }
+
+        function submitTrip() {
+            if (confirm('Are you ready to submit this trip for review?\n\nOur team will review it within 24-48 hours.')) {
+                alert('🎉 Trip submitted successfully!\n\nYou will receive an email notification once it\'s approved.');
+                // In production, this would submit the form data
+            }
+        }
+
+        // Initialize
+        updateStepDisplay();
+    </script>
+</body>
+</html>

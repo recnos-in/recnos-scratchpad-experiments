@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Trips - Travel Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FAFBFC;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-accent {
+            color: #FF6B35;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #1E88E5;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1E88E5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #002147;
+            color: #002147;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #002147;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002147 0%, #003d7a 100%);
+            color: white;
+            padding: 80px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><circle cx="1000" cy="200" r="300" fill="%23FF9933" opacity="0.1"/><circle cx="900" cy="600" r="200" fill="%231E88E5" opacity="0.1"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-accent {
+            color: #FF9933;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            gap: 12px;
+            max-width: 900px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-input {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-right: 1px solid #E0E0E0;
+        }
+
+        .search-input:last-of-type {
+            border-right: none;
+        }
+
+        .search-input input,
+        .search-input select {
+            border: none;
+            outline: none;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            color: #333;
+        }
+
+        .search-input label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-btn {
+            padding: 16px 40px;
+            background: #1E88E5;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #1976D2;
+            transform: scale(1.02);
+        }
+
+        /* Content Section */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .view-all {
+            color: #1E88E5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-all:hover {
+            gap: 12px;
+        }
+
+        /* Trip Cards Grid */
+        .trip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .trip-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #FF6B35;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trip-badge.featured {
+            background: #FF9933;
+        }
+
+        .save-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .save-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .trip-content {
+            padding: 20px;
+        }
+
+        .trip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .trip-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #002147;
+            margin-bottom: 4px;
+        }
+
+        .trip-location {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .rating-star {
+            color: #FF9933;
+        }
+
+        .trip-meta {
+            display: flex;
+            gap: 16px;
+            margin: 16px 0;
+            padding: 16px 0;
+            border-top: 1px solid #F0F0F0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .meta-icon {
+            font-size: 16px;
+        }
+
+        .trip-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .trip-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .price-currency {
+            font-size: 16px;
+        }
+
+        .book-btn {
+            padding: 12px 28px;
+            background: #1E88E5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-btn:hover {
+            background: #1976D2;
+            transform: translateX(4px);
+        }
+
+        .spots-remaining {
+            display: inline-block;
+            background: #FFF3E0;
+            color: #FF6B35;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1.5px solid #E0E0E0;
+            background: white;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-color: #1E88E5;
+            background: #E3F2FD;
+            color: #1E88E5;
+        }
+
+        /* Footer */
+        .footer {
+            background: #002147;
+            color: white;
+            padding: 60px 24px 24px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-input {
+                border-right: none;
+                border-bottom: 1px solid #E0E0E0;
+            }
+
+            .trip-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <span class="logo-accent">✈</span>
+                <span>Recnos TravelGroup</span>
+            </div>
+            <div class="nav-links">
+                <a href="#trips">Discover Trips</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#become-organizer">Become Organizer</a>
+                <a href="#login" class="btn btn-outline">Login</a>
+                <a href="#signup" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next <span class="hero-accent">Adventure</span></h1>
+            <p>Join curated travel groups and explore the world with like-minded travelers. From mountains to beaches, find your perfect trip.</p>
+
+            <div class="search-bar">
+                <div class="search-input" style="flex: 2;">
+                    <div>
+                        <label>Destination</label>
+                        <input type="text" placeholder="Where do you want to go?">
+                    </div>
+                </div>
+                <div class="search-input">
+                    <div>
+                        <label>Dates</label>
+                        <input type="text" placeholder="Select dates">
+                    </div>
+                </div>
+                <div class="search-input">
+                    <div>
+                        <label>Travelers</label>
+                        <select>
+                            <option>1 person</option>
+                            <option>2 people</option>
+                            <option>3+ people</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="search-btn">Search →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <span style="font-weight: 600; color: #002147;">Filter by:</span>
+                <button class="filter-btn active">All Trips</button>
+                <button class="filter-btn">Adventure</button>
+                <button class="filter-btn">Beach</button>
+                <button class="filter-btn">Mountain</button>
+                <button class="filter-btn">Cultural</button>
+                <button class="filter-btn">Weekend</button>
+                <button class="filter-btn">Budget Friendly</button>
+            </div>
+        </div>
+
+        <!-- Featured Trips -->
+        <div class="section-header">
+            <h2 class="section-title">Featured Trips</h2>
+            <a href="#" class="view-all">View all →</a>
+        </div>
+
+        <div class="trip-grid">
+            <!-- Trip Card 1 -->
+            <div class="trip-card">
+                <div style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Mountain Trek" class="trip-image">
+                    <span class="trip-badge featured">Featured</span>
+                    <button class="save-btn">♡</button>
+                </div>
+                <div class="trip-content">
+                    <div class="trip-header">
+                        <div>
+                            <h3 class="trip-title">Himalayan Adventure Trek</h3>
+                            <p class="trip-location">📍 Manali, Himachal Pradesh</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-star">★</span>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>5 Days</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">👥</span>
+                            <span>Max 15</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">⛰️</span>
+                            <span>Moderate</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-footer">
+                        <div class="trip-price">
+                            <span class="price-label">Starting from</span>
+                            <span class="price-amount"><span class="price-currency">₹</span>12,999</span>
+                            <span class="spots-remaining">Only 3 spots left!</span>
+                        </div>
+                        <button class="book-btn">
+                            Book Now →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Card 2 -->
+            <div class="trip-card">
+                <div style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop" alt="Beach Paradise" class="trip-image">
+                    <span class="trip-badge">Popular</span>
+                    <button class="save-btn">♡</button>
+                </div>
+                <div class="trip-content">
+                    <div class="trip-header">
+                        <div>
+                            <h3 class="trip-title">Goa Beach Paradise</h3>
+                            <p class="trip-location">📍 North Goa, Goa</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-star">★</span>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>3 Days</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">👥</span>
+                            <span>Max 20</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">🏖️</span>
+                            <span>Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-footer">
+                        <div class="trip-price">
+                            <span class="price-label">Starting from</span>
+                            <span class="price-amount"><span class="price-currency">₹</span>8,499</span>
+                        </div>
+                        <button class="book-btn">
+                            Book Now →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Card 3 -->
+            <div class="trip-card">
+                <div style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop" alt="Cultural Tour" class="trip-image">
+                    <button class="save-btn">♡</button>
+                </div>
+                <div class="trip-content">
+                    <div class="trip-header">
+                        <div>
+                            <h3 class="trip-title">Rajasthan Heritage Tour</h3>
+                            <p class="trip-location">📍 Jaipur, Rajasthan</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-star">★</span>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>4 Days</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">👥</span>
+                            <span>Max 12</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">🏛️</span>
+                            <span>Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-footer">
+                        <div class="trip-price">
+                            <span class="price-label">Starting from</span>
+                            <span class="price-amount"><span class="price-currency">₹</span>15,999</span>
+                        </div>
+                        <button class="book-btn">
+                            Book Now →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Card 4 -->
+            <div class="trip-card">
+                <div style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&h=400&fit=crop" alt="Lake Paradise" class="trip-image">
+                    <button class="save-btn">♡</button>
+                </div>
+                <div class="trip-content">
+                    <div class="trip-header">
+                        <div>
+                            <h3 class="trip-title">Kashmir Valley Escape</h3>
+                            <p class="trip-location">📍 Srinagar, Kashmir</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-star">★</span>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>6 Days</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">👥</span>
+                            <span>Max 10</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">🏔️</span>
+                            <span>Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-footer">
+                        <div class="trip-price">
+                            <span class="price-label">Starting from</span>
+                            <span class="price-amount"><span class="price-currency">₹</span>18,999</span>
+                            <span class="spots-remaining">Last 2 spots!</span>
+                        </div>
+                        <button class="book-btn">
+                            Book Now →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekend Getaways -->
+        <div class="section-header" style="margin-top: 60px;">
+            <h2 class="section-title">Weekend Getaways</h2>
+            <a href="#" class="view-all">View all →</a>
+        </div>
+
+        <div class="trip-grid">
+            <!-- Additional trip cards would go here -->
+            <div class="trip-card">
+                <div style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&h=400&fit=crop" alt="Weekend Trip" class="trip-image">
+                    <button class="save-btn">♡</button>
+                </div>
+                <div class="trip-content">
+                    <div class="trip-header">
+                        <div>
+                            <h3 class="trip-title">Coorg Coffee Trails</h3>
+                            <p class="trip-location">📍 Coorg, Karnataka</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-star">★</span>
+                            <span>4.6</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>2 Days</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">👥</span>
+                            <span>Max 18</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">☕</span>
+                            <span>Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-footer">
+                        <div class="trip-price">
+                            <span class="price-label">Starting from</span>
+                            <span class="price-amount"><span class="price-currency">₹</span>5,999</span>
+                        </div>
+                        <button class="book-btn">
+                            Book Now →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Recnos TravelGroup</h3>
+                <p style="color: rgba(255,255,255,0.7); margin-top: 12px;">Connecting travelers with unforgettable group experiences.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Organizers</h3>
+                <ul>
+                    <li><a href="#">Become an Organizer</a></li>
+                    <li><a href="#">Organizer Resources</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Recnos TravelGroup. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+</body>
+</html>

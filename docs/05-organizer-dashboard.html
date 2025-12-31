@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Dashboard - Recnos TravelGroup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8F9FA;
+            color: #333;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #002147;
+            color: white;
+            padding: 24px 0;
+            position: fixed;
+            height: 100vh;
+            width: 260px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 24px 24px;
+            font-size: 24px;
+            font-weight: 800;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .logo-accent {
+            color: #FF9933;
+        }
+
+        .nav-section {
+            margin-bottom: 32px;
+        }
+
+        .nav-label {
+            padding: 0 24px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 12px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #1E88E5, transparent);
+            color: white;
+            border-left: 3px solid #FF9933;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 24px 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 4px;
+        }
+
+        .header-left p {
+            color: #666;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1E88E5, #1976D2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 136, 229, 0.4);
+        }
+
+        .profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #E3F2FD;
+            border: 2px solid #1E88E5;
+            cursor: pointer;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1E88E5, #1976D2);
+        }
+
+        .stat-card.accent-orange::before {
+            background: linear-gradient(90deg, #FF9933, #FF6B35);
+        }
+
+        .stat-card.accent-green::before {
+            background: linear-gradient(90deg, #4CAF50, #45A049);
+        }
+
+        .stat-card.accent-purple::before {
+            background: linear-gradient(90deg, #9C27B0, #7B1FA2);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #F8F9FA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #002147;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .stat-change.positive {
+            color: #4CAF50;
+        }
+
+        .stat-change.negative {
+            color: #FF6B35;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #002147;
+        }
+
+        .view-all {
+            color: #1E88E5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Trips Table */
+        .trips-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .trips-table thead {
+            background: #F8F9FA;
+        }
+
+        .trips-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+
+        .trips-table td {
+            padding: 16px;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .trips-table tr:hover {
+            background: #F8F9FA;
+        }
+
+        .trip-info {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .trip-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .trip-details h4 {
+            font-weight: 700;
+            color: #002147;
+            margin-bottom: 4px;
+        }
+
+        .trip-details p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .badge-warning {
+            background: #FFF3E0;
+            color: #FF9933;
+        }
+
+        .badge-info {
+            background: #E3F2FD;
+            color: #1E88E5;
+        }
+
+        .badge-danger {
+            background: #FFEBEE;
+            color: #F44336;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background: #F8F9FA;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            background: #E3F2FD;
+            color: #1E88E5;
+        }
+
+        /* Bookings List */
+        .booking-card {
+            border: 1px solid #F0F0F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .booking-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .booking-id {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .booking-trip {
+            font-weight: 700;
+            color: #002147;
+            font-size: 16px;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .detail-item {
+            font-size: 13px;
+        }
+
+        .detail-label {
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            color: #002147;
+            font-weight: 600;
+        }
+
+        /* Chart placeholder */
+        .chart-container {
+            height: 300px;
+            background: linear-gradient(180deg, #F8F9FA 0%, white 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                ✈ <span class="logo-accent">Travel</span>Group
+            </div>
+
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-label">Main</div>
+                    <a href="#" class="nav-item active">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">🗺️</span>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">📅</span>
+                        <span>Bookings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">💬</span>
+                        <span>Messages</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-label">Management</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">➕</span>
+                        <span>Create Trip</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">⭐</span>
+                        <span>Reviews</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">💰</span>
+                        <span>Earnings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">📈</span>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-label">Account</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">❓</span>
+                        <span>Help & Support</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1>Welcome back, Mountain Adventures! 👋</h1>
+                    <p>Here's what's happening with your trips today</p>
+                </div>
+                <div class="header-right">
+                    <a href="#" class="btn btn-primary">
+                        ➕ Create New Trip
+                    </a>
+                    <div class="profile-btn"></div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">🗺️</div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Active Trips</div>
+                    <div class="stat-change positive">
+                        ↑ 2 new this month
+                    </div>
+                </div>
+
+                <div class="stat-card accent-orange">
+                    <div class="stat-header">
+                        <div class="stat-icon">📅</div>
+                    </div>
+                    <div class="stat-value">87</div>
+                    <div class="stat-label">Total Bookings</div>
+                    <div class="stat-change positive">
+                        ↑ 23% vs last month
+                    </div>
+                </div>
+
+                <div class="stat-card accent-green">
+                    <div class="stat-header">
+                        <div class="stat-icon">💰</div>
+                    </div>
+                    <div class="stat-value">₹2.4L</div>
+                    <div class="stat-label">Revenue This Month</div>
+                    <div class="stat-change positive">
+                        ↑ ₹45,000 from last month
+                    </div>
+                </div>
+
+                <div class="stat-card accent-purple">
+                    <div class="stat-header">
+                        <div class="stat-icon">⭐</div>
+                    </div>
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Average Rating</div>
+                    <div class="stat-change positive">
+                        245 reviews
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Trips -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Upcoming Trips</h2>
+                    <a href="#" class="view-all">View all →</a>
+                </div>
+
+                <table class="trips-table">
+                    <thead>
+                        <tr>
+                            <th>Trip</th>
+                            <th>Start Date</th>
+                            <th>Bookings</th>
+                            <th>Status</th>
+                            <th>Revenue</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="trip-info">
+                                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=120&h=120&fit=crop" alt="Trip" class="trip-thumb">
+                                    <div class="trip-details">
+                                        <h4>Himalayan Adventure Trek</h4>
+                                        <p>📍 Manali, Himachal Pradesh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Dec 15, 2024</strong>
+                                <div style="font-size: 12px; color: #666;">5 days</div>
+                            </td>
+                            <td>
+                                <strong>12/15</strong>
+                                <div style="font-size: 12px; color: #FF6B35;">3 spots left</div>
+                            </td>
+                            <td>
+                                <span class="badge badge-success">Published</span>
+                            </td>
+                            <td>
+                                <strong>₹1,55,988</strong>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="icon-btn" title="View">👁️</button>
+                                    <button class="icon-btn" title="Edit">✏️</button>
+                                    <button class="icon-btn" title="More">⋯</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="trip-info">
+                                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=120&h=120&fit=crop" alt="Trip" class="trip-thumb">
+                                    <div class="trip-details">
+                                        <h4>Goa Beach Paradise</h4>
+                                        <p>📍 North Goa, Goa</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Dec 22, 2024</strong>
+                                <div style="font-size: 12px; color: #666;">3 days</div>
+                            </td>
+                            <td>
+                                <strong>18/20</strong>
+                                <div style="font-size: 12px; color: #FF6B35;">2 spots left</div>
+                            </td>
+                            <td>
+                                <span class="badge badge-success">Published</span>
+                            </td>
+                            <td>
+                                <strong>₹1,52,982</strong>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="icon-btn">👁️</button>
+                                    <button class="icon-btn">✏️</button>
+                                    <button class="icon-btn">⋯</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="trip-info">
+                                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=120&h=120&fit=crop" alt="Trip" class="trip-thumb">
+                                    <div class="trip-details">
+                                        <h4>Kashmir Valley Escape</h4>
+                                        <p>📍 Srinagar, Kashmir</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Jan 5, 2025</strong>
+                                <div style="font-size: 12px; color: #666;">6 days</div>
+                            </td>
+                            <td>
+                                <strong>8/10</strong>
+                                <div style="font-size: 12px; color: #4CAF50;">Open</div>
+                            </td>
+                            <td>
+                                <span class="badge badge-warning">Under Review</span>
+                            </td>
+                            <td>
+                                <strong>₹1,51,992</strong>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="icon-btn">👁️</button>
+                                    <button class="icon-btn">✏️</button>
+                                    <button class="icon-btn">⋯</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Bookings</h2>
+                    <a href="#" class="view-all">View all →</a>
+                </div>
+
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-id">Booking #BK-2024-1523</div>
+                            <div class="booking-trip">Himalayan Adventure Trek</div>
+                        </div>
+                        <span class="badge badge-success">Confirmed</span>
+                    </div>
+                    <div class="booking-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Customer</div>
+                            <div class="detail-value">Priya Sharma</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Travelers</div>
+                            <div class="detail-value">2 people</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Amount</div>
+                            <div class="detail-value">₹25,998</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Booked On</div>
+                            <div class="detail-value">Nov 28, 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-id">Booking #BK-2024-1522</div>
+                            <div class="booking-trip">Goa Beach Paradise</div>
+                        </div>
+                        <span class="badge badge-info">Pending</span>
+                    </div>
+                    <div class="booking-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Customer</div>
+                            <div class="detail-value">Rahul Verma</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Travelers</div>
+                            <div class="detail-value">4 people</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Amount</div>
+                            <div class="detail-value">₹33,996</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Booked On</div>
+                            <div class="detail-value">Nov 27, 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Chart -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Revenue Overview</h2>
+                    <select style="padding: 8px 16px; border: 1.5px solid #E0E0E0; border-radius: 6px; font-family: 'Inter';">
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                        <option>This year</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    📊 Revenue chart will be displayed here
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
